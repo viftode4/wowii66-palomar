@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 66: a 37-vertex counterexample"
+  description: >-
+    A Lean 4 / Mathlib proof that Graffiti.pc Conjecture 66 is false, as stated in
+    google-deepmind/formal-conjectures (WrittenOnTheWallII.GraphConjecture66). The conjecture
+    bounds the forest number (size of a largest induced forest) of a connected graph G below by
+    2 ceil(em(complement of G) / avgdeg(G)), where em is the even mode of the degree sequence of
+    the complement. Four statements are proved: the ceiling and the floor version, each with two
+    readings of the even mode (the smallest even degree among the even degrees of greatest
+    frequency, or among the degrees of greatest frequency overall). All four fail at one graph:
+    twelve disjoint triangles and a hub joined by one edge to one vertex of each triangle. It has
+    37 vertices and 48 edges and is connected. Its forest number is 25 (at most two vertices of
+    each triangle, plus the hub). In its complement the even degree 34 is the unique most
+    frequent degree, 34 * 37 / 96 = 629/48, so the right-hand sides are 28 (ceiling) and 26
+    (floor), both above 25.
+  authors:
+    - "Vlad George Iftode"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Vlad George Iftode"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C05"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Written on the Wall II"
+    authors:
+      - "E. DeLaVina"
+    type: "website"
+    location: "http://cms.dt.uh.edu/faculty/delavinae/research/wowII/"
+    relationship: "formalizes"
+    note: "Conjecture 66 of Graffiti.pc, in the list of conjectures of the page."
+    license: "n/a"
+    author_endorsement: "not-contacted"
+  - title: "A counterexample to a conjecture of Graffiti.pc on the forest number"
+    authors:
+      - "D. Bhattacharjee"
+    type: "paper"
+    location: "https://hexagonmath.org/pdf/2610.00501v1"
+    relationship: "background"
+    note: >-
+      Refutes the conjecture with chains of K4's on 56 vertices. The counterexample proved here is
+      a different, smaller graph; the paper's proof is not formalized.
+    license: "n/a"
+    author_endorsement: "not-contacted"
+  - title: "formal-conjectures, WrittenOnTheWallII/GraphConjecture66.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "code"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "formalizes"
+    note: >-
+      The Challenge copies the four statements and the definitions freq, IsEvenMode,
+      IsEvenModeGlobal and ratio, and largestInducedForestSize from the same repository's
+      FormalConjecturesForMathlib (Apache-2.0). The attribute-based annotations of that
+      repository are omitted.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    The four statements conjecture66, conjecture66_global, conjecture66_floor and
+    conjecture66_floor_global of the formal-conjectures file, each a negation of the universal
+    statement over all finite connected graphs, proved by the single counterexample above.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic); several models, per-session model not recorded"]
+      framework: "Claude Code (Anthropic), in the SLIME multi-agent environment"
+      tool_setup: >-
+        The proofs were written by Claude agents and checked with Lean (v4.36.0, Mathlib
+        fc4f59e577feb1a4956671bc04ac18aaaf8cd842), and with Comparator through the Palomar
+        mechanical preflight.
+      cost:
+        wall_time: "about two days across sessions"
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub Actions"
+      prompting_notes: "Natural-language goals from the maintainer; the agents chose the graph and the proof."
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean proofs are AI-generated and mechanically verified: no sorry, axioms limited to
+    propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    None intended: the Challenge is the formal-conjectures statement with its definitions, with
+    the repository's annotations removed. The statements are negations, so the result shows these
+    formal readings of the conjecture false; whether the printed conjecture meant one of them is
+    why all four readings are covered.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude agents of the SLIME environment, acting for the maintainer"
+  notes: >-
+    The statements were compared with the formal-conjectures file, and the pull request that
+    contained the proof was reviewed by a maintainer of that repository, who asked for the proof
+    to be moved to its own repository. No independent human review of the proof has been
+    performed. The result is elementary and refutes a computer-generated conjecture.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture66"
+  statements:
+    - {source: "Conjecture 66, ceiling, first reading of the even mode: false", lean: "WrittenOnTheWallII.GraphConjecture66.conjecture66", module: "Wowii66Challenge", status: "proved"}
+    - {source: "Conjecture 66, ceiling, second reading of the even mode: false", lean: "WrittenOnTheWallII.GraphConjecture66.conjecture66_global", module: "Wowii66Challenge", status: "proved"}
+    - {source: "Conjecture 66, floor, first reading of the even mode: false", lean: "WrittenOnTheWallII.GraphConjecture66.conjecture66_floor", module: "Wowii66Challenge", status: "proved"}
+    - {source: "Conjecture 66, floor, second reading of the even mode: false", lean: "WrittenOnTheWallII.GraphConjecture66.conjecture66_floor_global", module: "Wowii66Challenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Formal Conjectures project.
